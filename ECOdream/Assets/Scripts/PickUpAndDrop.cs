@@ -15,13 +15,13 @@ public class PickUpAndDrop : MonoBehaviour
 
     void Update()
     {
-        HandleLeftClick();
+        HandleEClick();
         HandleRightClick();
     }
 
-    void HandleLeftClick()
+    void HandleEClick()
     {
-        if (!Input.GetMouseButtonDown(0)) return;
+        if (!Input.GetKeyDown(KeyCode.E)) return;
 
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
         if (!Physics.Raycast(ray, out RaycastHit hit, pickUpRange)) return;
@@ -31,6 +31,10 @@ public class PickUpAndDrop : MonoBehaviour
         if (currentObjectRB == null && target.CompareTag("Pickable"))
         {
             PickUpObject(target);
+        }
+        else if (currentObjectRB != null && target.CompareTag("Pickable"))
+        {
+            ReplaceObject(target);
         }
     }
 
@@ -91,10 +95,16 @@ public class PickUpAndDrop : MonoBehaviour
         currentObjectCollider.enabled = false;
     }
     private void ClearState()
-        {
-            currentObjectRB = null;
-            currentObjectCollider = null;
-        }
+    {
+        currentObjectRB = null;
+        currentObjectCollider = null;
+    }
+
+    void ReplaceObject(GameObject obj)
+    {
+        DropObject();
+        PickUpObject(obj);
+    }
 
 
 }
