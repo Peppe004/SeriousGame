@@ -1423,10 +1423,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31d6b999dcb308e469e5f2f75341cf60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shooting
+  playerCamera: {fileID: 330585545}
+  muzzlePoint: {fileID: 1250614299}
   bulletPrefab: {fileID: 3845011810984228084, guid: 796c31268be00144280872cecbbf107b, type: 3}
-  shootPoint: {fileID: 1250614299}
-  shootForce: 30
-  lifeTime: 3
+  bulletSpeed: 50
+  maxDistance: 1000
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
