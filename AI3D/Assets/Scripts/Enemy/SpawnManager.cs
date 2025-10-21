@@ -55,7 +55,7 @@ public class SpawnManager : MonoBehaviour
             }
             enemyObjectPools.Add(index, new ObjectPool<Enemy>(
                 createFunc: () => Instantiate(enemyPrefabsToSpawn[index]),
-                defaultCapacity: numberOfEnemyToSpawn,
+                defaultCapacity: numberOfEnemyToSpawn + 1,
                 maxSize: numberOfEnemyToSpawn * 2
             ));
         }
@@ -141,7 +141,7 @@ public class SpawnManager : MonoBehaviour
 
 
         GameEventsManager.instance.enemyEvents.EnemySpawn(enemy.gameObject, GetSpawnPosition(), target, currentWave);
-        enemy.CalculateStats(currentWave);
+        //enemy.CalculateStats(currentWave);
     }
 
     private Vector3 GetSpawnPosition()

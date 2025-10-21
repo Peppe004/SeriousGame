@@ -24,11 +24,12 @@ public class Enemy : MonoBehaviour, IDamageable
         GameManager.instance.GetDamageables().Add(this);    
     }
 
-    private void Die()
+    public void Die()
     {
         // destroy the enemy object and removes it from the damageables list
         GameManager.instance.GetDamageables().Remove(this);
-        GameEventsManager.instance.enemyEvents.EnemyDeath(exp);
+        //GameEventsManager.instance.enemyEvents.EnemyDeath(exp);
+        ObjectsDropManager.instance.DropObject(transform.position);
         gameObject.SetActive(false);
         Destroy(gameObject);
     }
@@ -39,14 +40,14 @@ public class Enemy : MonoBehaviour, IDamageable
         AddSelfToDamageableList();
     }
 
-    public void CalculateStats(int level)
+    /* public void CalculateStats(int level)
     {
         this.level = level;
         // Calculate stats based on level
         maxHealth = 100 + (level * 10);
         health = maxHealth;
         exp = 1 + level;
-    }
+    } */
 
     public Transform GetTransform()
     {

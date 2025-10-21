@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, IDamageable
 {
     //Player components
     [SerializeField] private Rigidbody playerRigidbody;
@@ -60,11 +60,22 @@ public class PlayerController : MonoBehaviour
     ///////////////////////////////////
     ///////////////////////////////////
     ///////////////////////////////////
-    
+
     void Move()
     {
-        Vector3 move =  moveSpeed * 100f * Time.deltaTime * _moveDirection ;
+        Vector3 move = moveSpeed * 100f * Time.deltaTime * _moveDirection;
         playerRigidbody.AddForce(move, ForceMode.Force);
     }
+
+    public void TakeDamage(float damage)
+    {
+        // Implement damage logic here
+        Debug.Log("Player took " + damage + " damage.");
+    }
+    
+    public Transform GetTransform()
+    {
+        return transform;
+    }   
 
 }

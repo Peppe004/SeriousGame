@@ -39,9 +39,11 @@ public class EnemyAI : MonoBehaviour
 
 
     [Header("Animations")]
-    [SerializeField] private EnemyAnimation animationController;
+    
+    #nullable enable
+    [SerializeField] private EnemyAnimation? animationController; 
 
-
+    #nullable disable
 
     #region Unity Callbacks
 
@@ -101,7 +103,8 @@ public class EnemyAI : MonoBehaviour
             a.SetTarget(target.gameObject);
         }
 
-        animationController.SetMaxSpeed(chasingSpeed);
+        if(animationController != null)
+            animationController.SetMaxSpeed(chasingSpeed);
     }
 
     private void Update()
