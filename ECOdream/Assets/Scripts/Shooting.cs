@@ -2,16 +2,20 @@ using UnityEngine;
 
 public class GunFire : MonoBehaviour
 {
-    public Camera playerCamera; 
-    public Transform muzzlePoint; 
-    public GameObject bulletPrefab; 
-    public float bulletSpeed = 50f; 
-    public float maxDistance = 1000f;
+    [SerializeField] private Camera playerCamera; 
+    [SerializeField] private Transform muzzlePoint; 
+    [SerializeField] private GameObject bulletPrefab; 
+    [SerializeField] private float bulletSpeed = 50f;
+    [SerializeField] private float maxDistance = 1000f;
+    [SerializeField] private float nextFire = 0.0f;
+    [SerializeField] private float fireRate = 0.08f; // Intervallo di fuoco in secondi
+    
 
     void Update()
     {
-        if (Input.GetButtonDown("Fire1"))
+        if (Input.GetButton("Fire1") && Time.time > nextFire)
         {
+            nextFire = Time.time + fireRate; 
             Shoot();
         }
     }
