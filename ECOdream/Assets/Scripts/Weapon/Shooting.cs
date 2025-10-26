@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class GunFire : MonoBehaviour
+public class Shooting : MonoBehaviour
 {
     [SerializeField] private Camera playerCamera; 
     [SerializeField] private Transform muzzlePoint; 

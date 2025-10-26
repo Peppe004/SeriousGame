@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5037687956556397695}
   - component: {fileID: 3487457615675070563}
   - component: {fileID: 7902188590002062210}
+  - component: {fileID: 4245588419250914248}
   m_Layer: 0
   m_Name: Bullet_C
   m_TagString: Untagged
@@ -153,6 +154,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5d4bb6c5df87b34d8f0a1ebe23a0351, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
+--- !u!114 &4245588419250914248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3845011810984228084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b2508c275ce0fa4fb074b3d1cb509df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletDamage
+  bulletDamage: 5
 --- !u!1 &5897516958226797421
 GameObject:
   m_ObjectHideFlags: 0

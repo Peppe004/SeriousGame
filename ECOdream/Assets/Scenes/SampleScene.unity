@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 53933702}
   - component: {fileID: 53933701}
   - component: {fileID: 53933700}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -157,8 +157,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1.068158, z: 1}
+  m_Center: {x: 0, y: 0.034079015, z: 0}
 --- !u!23 &53933701
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -637,7 +637,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -978,6 +978,7 @@ GameObject:
   - component: {fileID: 1374417245}
   - component: {fileID: 1374417244}
   - component: {fileID: 1374417243}
+  - component: {fileID: 1374417248}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Pickable
@@ -1027,7 +1028,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -1104,6 +1105,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1374417248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1374417242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3e365219a8eab54e9e7e769a82b2bd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHealth: 100
 --- !u!1 &1720626840
 GameObject:
   m_ObjectHideFlags: 0
@@ -1222,6 +1236,7 @@ GameObject:
   - component: {fileID: 1924875339}
   - component: {fileID: 1924875345}
   - component: {fileID: 1924875346}
+  - component: {fileID: 1924875347}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1246,7 +1261,13 @@ MonoBehaviour:
   cursorLock: 1
   mouseSensivity: 3.5
   speed: 10
-  fallingSpeed: -5
+  isDodging: 0
+  dodgeSpeed: 25
+  dodgeDuration: 0.3
+  dodgeTotalTime: 0.8
+  dodgeCooldown: 1
+  isInvulnerable: 0
+  gravity: -19.62
 --- !u!143 &1924875340
 CharacterController:
   m_ObjectHideFlags: 0
@@ -1269,7 +1290,7 @@ CharacterController:
   m_Radius: 0.5
   m_SlopeLimit: 45
   m_StepOffset: 0.3
-  m_SkinWidth: 0.08
+  m_SkinWidth: 0.01
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!136 &1924875341
@@ -1287,7 +1308,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -1360,7 +1381,7 @@ Transform:
   m_GameObject: {fileID: 1924875338}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.99339, y: 1.339, z: -7.2414}
+  m_LocalPosition: {x: -5.99339, y: 2.35, z: -7.2414}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1402,6 +1423,19 @@ MonoBehaviour:
   maxDistance: 1000
   nextFire: 0
   fireRate: 0.08
+--- !u!114 &1924875347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1924875338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 761d57955ce6ae64eaf92387b95550be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHealth: 100
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
